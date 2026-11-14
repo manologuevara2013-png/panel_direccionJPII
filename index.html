@@ -237,33 +237,107 @@ tbody tr:hover{background:#fafbfd}
 
   <!-- Tab Convivencia -->
   <div id="tab-convivencia" class="hidden">
-    <div class="soon">
-      <div class="big">🤝</div>
-      <h3>Convivencia — Próxima iteración</h3>
-      <p style="margin:10px 0 0;font-size:13px">En desarrollo. Esta sección va a incluir:</p>
-      <ul>
-        <li>Llamados por grado y tendencia mensual</li>
-        <li>Reconocimientos por virtud (Sembrando Virtudes)</li>
-        <li>Top 10 alumnos con más llamados</li>
-        <li>Top 10 alumnos con más reconocimientos</li>
-        <li>Patrones por aspecto / falta</li>
-      </ul>
+    <h2 class="section-title">🤝 Convivencia</h2>
+    <p class="section-sub">Llamados de atención, reconocimientos y patrones del nivel — año <span id="anoConvivencia">2026</span></p>
+
+    <div class="kpi-grid" id="kpiConvivencia">
+      <div class="loading">Cargando indicadores</div>
+    </div>
+
+    <div class="row" style="gap:18px;align-items:stretch">
+      <div class="card" style="flex:1;min-width:300px">
+        <h3><span class="em">📊</span> Llamados por grado</h3>
+        <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Puntos acumulados en el año (los llamados graves pesan más).</p>
+        <div id="llamadosPorGrado"><div class="loading">Cargando</div></div>
+      </div>
+      <div class="card" style="flex:1;min-width:300px">
+        <h3><span class="em">📈</span> Tendencia mensual</h3>
+        <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Llamados por mes del año en curso. Permite ver si mejora o empeora.</p>
+        <div id="tendenciaMensual"><div class="loading">Cargando</div></div>
+      </div>
+    </div>
+
+    <div class="row" style="gap:18px;align-items:stretch">
+      <div class="card" style="flex:1;min-width:320px">
+        <h3><span class="em">🔴</span> Top 10 alumnos con más llamados</h3>
+        <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Ordenados por puntos acumulados (gravedad); empates por cantidad de llamados.</p>
+        <div id="topLlamados"><div class="loading">Cargando</div></div>
+      </div>
+      <div class="card" style="flex:1;min-width:320px">
+        <h3><span class="em">🌟</span> Top 10 alumnos con más reconocimientos</h3>
+        <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Alumnos reconocidos por sembrar virtudes a lo largo del año.</p>
+        <div id="topReconocimientos"><div class="loading">Cargando</div></div>
+      </div>
+    </div>
+
+    <div class="row" style="gap:18px;align-items:stretch">
+      <div class="card" style="flex:1;min-width:300px">
+        <h3><span class="em">⚠️</span> Aspectos con más llamados</h3>
+        <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Dónde se concentran los problemas de convivencia — útil para planificar pedagogía institucional.</p>
+        <div id="patronAspecto"><div class="loading">Cargando</div></div>
+      </div>
+      <div class="card" style="flex:1;min-width:300px">
+        <h3><span class="em">💛</span> Virtudes más reconocidas</h3>
+        <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Qué está celebrando el colegio este año.</p>
+        <div id="virtudesTop"><div class="loading">Cargando</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🧭</span> Alumnos con 10+ puntos sin caso SOE</h3>
+      <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Candidatos a revisar: alumnos con reiteración de llamados que aún no tienen un caso SOE abierto. Útil para considerar derivación.</p>
+      <div id="alumnosSinSoe"><div class="loading">Cargando</div></div>
     </div>
   </div>
 
-  <!-- Tab Inclusión -->
+  <!-- Tab Inclusión & SOE -->
   <div id="tab-inclusion" class="hidden">
-    <div class="soon">
-      <div class="big">🧠</div>
-      <h3>Inclusión & SOE — Próxima iteración</h3>
-      <p style="margin:10px 0 0;font-size:13px">En desarrollo. Esta sección va a incluir:</p>
-      <ul>
-        <li>Cantidad de CUD / DAI / PPI por grado</li>
-        <li>Casos SOE por área (académico, vocacional, emocional, familia)</li>
-        <li>Casos abiertos vs en proceso vs cerrados</li>
-        <li>Tiempo promedio de atención</li>
-        <li>Carga de trabajo por psicopedagoga</li>
-      </ul>
+    <h2 class="section-title">🧠 Inclusión & SOE</h2>
+    <p class="section-sub">Casos del Servicio de Orientación Escolar y datos de inclusión (CUD / DAI / PPI) — año <span id="anoInclusion">2026</span></p>
+
+    <div class="kpi-grid" id="kpiInclusion">
+      <div class="loading">Cargando indicadores</div>
+    </div>
+
+    <h3 style="color:var(--text1);font-size:15px;font-weight:700;margin:20px 0 10px">📁 Casos SOE</h3>
+
+    <div class="row" style="gap:18px;align-items:stretch">
+      <div class="card" style="flex:1;min-width:300px">
+        <h3><span class="em">🎯</span> Casos por área</h3>
+        <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Las 4 áreas de intervención definidas en el SOE.</p>
+        <div id="casosPorArea"><div class="loading">Cargando</div></div>
+      </div>
+      <div class="card" style="flex:1;min-width:300px">
+        <h3><span class="em">📌</span> Casos por estado</h3>
+        <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Dónde están parados los casos del año.</p>
+        <div id="casosPorEstado"><div class="loading">Cargando</div></div>
+      </div>
+    </div>
+
+    <div class="row" style="gap:18px;align-items:stretch">
+      <div class="card" style="flex:1;min-width:300px">
+        <h3><span class="em">⚡</span> Casos por prioridad</h3>
+        <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Urgencia con la que fueron derivados.</p>
+        <div id="casosPorPrioridad"><div class="loading">Cargando</div></div>
+      </div>
+      <div class="card" style="flex:1;min-width:300px">
+        <h3><span class="em">👩‍⚕️</span> Carga por profesional</h3>
+        <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Casos abiertos o en proceso asignados a cada profesional.</p>
+        <div id="cargaProfesional"><div class="loading">Cargando</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🗂️</span> Últimos casos del año</h3>
+      <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Los 10 casos más recientes, con alumno, grado, área, prioridad y asignado.</p>
+      <div id="casosRecientes"><div class="loading">Cargando</div></div>
+    </div>
+
+    <h3 style="color:var(--text1);font-size:15px;font-weight:700;margin:24px 0 10px">♿ Inclusión — CUD, DAI y PPI</h3>
+
+    <div class="card">
+      <h3><span class="em">🎓</span> Alumnos con documentación de inclusión por grado</h3>
+      <div id="inclusionPorGrado"><div class="loading">Cargando</div></div>
     </div>
   </div>
 
@@ -418,6 +492,8 @@ function showTab(t){
   });
   if(t === 'resumen') renderResumen();
   if(t === 'pedagogico') renderPedagogico();
+  if(t === 'convivencia') renderConvivencia();
+  if(t === 'inclusion') renderInclusion();
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -846,6 +922,645 @@ function renderABBajos(){
       <td class="center" style="font-size:11px;color:var(--text3)">${s.cantidad}</td>
     </tr>`;
   });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// RENDER: CONVIVENCIA
+// ═══════════════════════════════════════════════════════════════════════════
+function renderConvivencia(){
+  document.getElementById('anoConvivencia').textContent = anoEscolar;
+  renderKPIsConvivencia();
+  renderLlamadosPorGrado();
+  renderTendenciaMensual();
+  renderTopLlamados();
+  renderTopReconocimientos();
+  renderPatronAspecto();
+  renderVirtudesTop();
+  renderAlumnosSinSoe();
+}
+
+// Helpers específicos de convivencia
+function puntosLlamado(r){
+  // Si equiv está definido, usar ese valor. Si no, cada registro vale 1.
+  const v = parseInt(r.equiv);
+  return (isNaN(v) || v <= 0) ? 1 : v;
+}
+
+function agruparLlamadosPorAlumno(){
+  // Devuelve { alumno_id: {puntos, cantidad} }
+  const map = {};
+  datos.registros.forEach(r => {
+    if(!map[r.alumno_id]) map[r.alumno_id] = { puntos: 0, cantidad: 0 };
+    map[r.alumno_id].puntos += puntosLlamado(r);
+    map[r.alumno_id].cantidad += 1;
+  });
+  return map;
+}
+
+function agruparReconocimientosPorAlumno(){
+  // Devuelve { alumno_id: {cantidad, virtudes: {nombre: n}} }
+  const map = {};
+  datos.reconocimientos.forEach(r => {
+    if(!map[r.alumno_id]) map[r.alumno_id] = { cantidad: 0, virtudes: {} };
+    map[r.alumno_id].cantidad += 1;
+    const v = r.virtud_nombre || '—';
+    map[r.alumno_id].virtudes[v] = (map[r.alumno_id].virtudes[v] || 0) + 1;
+  });
+  return map;
+}
+
+function renderKPIsConvivencia(){
+  const el = document.getElementById('kpiConvivencia');
+
+  const totalLlamados = datos.registros.length;
+  const totalPuntos = datos.registros.reduce((a,r) => a + puntosLlamado(r), 0);
+  const totalRecon = datos.reconocimientos.length;
+  const alumnosAct = datos.alumnos.length;
+  const promLlamados = alumnosAct > 0 ? (totalPuntos / alumnosAct) : 0;
+  const ratio = totalLlamados > 0 ? (totalRecon / totalLlamados) : (totalRecon > 0 ? Infinity : 0);
+
+  // Alumnos con 10+ puntos (umbral de atención)
+  const porAlumno = agruparLlamadosPorAlumno();
+  const alumnosAlerta = Object.values(porAlumno).filter(x => x.puntos >= 10).length;
+
+  const kpis = [
+    { label: 'Llamados del año', value: totalLlamados, sub: `${totalPuntos} puntos acumulados (gravedad)`, emoji: '⚠️', cls: totalPuntos > 100 ? 'warn' : '' },
+    { label: 'Reconocimientos del año', value: totalRecon, sub: 'Virtudes celebradas', emoji: '🌟', cls: 'ok' },
+    { label: 'Ratio reconocimientos / llamados', value: ratio === Infinity ? '∞' : fmt(ratio), sub: ratio >= 1 ? 'Más reconocimientos que llamados ✓' : 'Más llamados que reconocimientos', emoji: '⚖️', cls: ratio >= 1 ? 'ok' : 'warn' },
+    { label: 'Promedio llamados / alumno', value: fmt(promLlamados), sub: 'Puntos acumulados promedio', emoji: '📊', cls: promLlamados >= 2 ? 'warn' : '' },
+    { label: 'Alumnos con 10+ puntos', value: alumnosAlerta, sub: 'Candidatos a revisión / SOE', emoji: '🚨', cls: alumnosAlerta > 0 ? 'err' : 'ok' }
+  ];
+
+  el.innerHTML = kpis.map(k => `
+    <div class="kpi ${k.cls}">
+      <span class="emoji">${k.emoji}</span>
+      <div class="label">${escH(k.label)}</div>
+      <div class="value">${k.value}</div>
+      <div class="sub">${escH(k.sub)}</div>
+    </div>
+  `).join('');
+}
+
+function renderLlamadosPorGrado(){
+  const el = document.getElementById('llamadosPorGrado');
+
+  // Mapear alumno_id → grado
+  const gradoDeAlumno = {};
+  datos.alumnos.forEach(a => { gradoDeAlumno[a.id] = a.grado; });
+
+  const porGrado = {};
+  GRADOS.forEach(g => { porGrado[g] = { puntos: 0, cantidad: 0 }; });
+  datos.registros.forEach(r => {
+    const g = gradoDeAlumno[r.alumno_id];
+    if(g && porGrado[g]){
+      porGrado[g].puntos += puntosLlamado(r);
+      porGrado[g].cantidad += 1;
+    }
+  });
+
+  const max = Math.max(1, ...Object.values(porGrado).map(x => x.puntos));
+  const html = `<div class="hbars">${GRADOS.map(g => {
+    const d = porGrado[g];
+    const pct = (d.puntos / max) * 100;
+    const cls = d.puntos >= 20 ? 'err' : d.puntos >= 10 ? 'warn' : 'ok';
+    return `<div class="hbar-row">
+      <div class="lbl">${g}</div>
+      <div class="hbar ${cls}"><span style="width:${pct}%"></span></div>
+      <div class="val">${d.puntos}<span style="font-size:10px;color:var(--text3);font-weight:400"> (${d.cantidad})</span></div>
+    </div>`;
+  }).join('')}</div>
+  <p style="font-size:10px;color:var(--text3);margin-top:10px;font-style:italic">Puntos acumulados · (cantidad de llamados entre paréntesis)</p>`;
+  el.innerHTML = html;
+}
+
+function renderTendenciaMensual(){
+  const el = document.getElementById('tendenciaMensual');
+  const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const porMes = Array(12).fill(0);
+  const cantPorMes = Array(12).fill(0);
+
+  datos.registros.forEach(r => {
+    if(!r.fecha) return;
+    const m = parseInt(r.fecha.slice(5,7));
+    if(m >= 1 && m <= 12){
+      porMes[m-1] += puntosLlamado(r);
+      cantPorMes[m-1] += 1;
+    }
+  });
+
+  const max = Math.max(1, ...porMes);
+  const html = `<div class="hbars">${meses.map((m, i) => {
+    const puntos = porMes[i];
+    const cant = cantPorMes[i];
+    const pct = (puntos / max) * 100;
+    const cls = puntos >= 15 ? 'err' : puntos >= 8 ? 'warn' : '';
+    return `<div class="hbar-row">
+      <div class="lbl">${m}</div>
+      <div class="hbar ${cls}"><span style="width:${pct}%"></span></div>
+      <div class="val">${puntos}<span style="font-size:10px;color:var(--text3);font-weight:400"> (${cant})</span></div>
+    </div>`;
+  }).join('')}</div>
+  <p style="font-size:10px;color:var(--text3);margin-top:10px;font-style:italic">Puntos del mes · (cantidad entre paréntesis)</p>`;
+  el.innerHTML = html;
+}
+
+function renderTopLlamados(){
+  const el = document.getElementById('topLlamados');
+  const porAlumno = agruparLlamadosPorAlumno();
+
+  const top = Object.entries(porAlumno).map(([alId, d]) => {
+    const al = datos.alumnos.find(a => a.id === alId);
+    return al ? { alumno: al, puntos: d.puntos, cantidad: d.cantidad } : null;
+  }).filter(x => x !== null)
+    .sort((a, b) => (b.puntos - a.puntos) || (b.cantidad - a.cantidad))
+    .slice(0, 10);
+
+  if(!top.length){
+    el.innerHTML = '<div class="alert success">✓ No hay llamados registrados este año.</div>';
+    return;
+  }
+
+  let html = '<table><thead><tr><th>#</th><th>Alumno</th><th class="center">Grado</th><th class="center">Puntos</th><th class="center">Cant.</th><th class="center">SOE</th></tr></thead><tbody>';
+  top.forEach((x, i) => {
+    const cls = x.puntos >= 15 ? 'b-err' : x.puntos >= 10 ? 'b-warn' : 'b-info';
+    const tieneSoe = datos.casosSoe.some(c => c.alumno_id === x.alumno.id && c.estado !== 'cerrado' && c.estado !== 'descartado');
+    const soeBadge = tieneSoe ? '<span class="badge b-ok">✓</span>' : (x.puntos >= 10 ? '<span class="badge b-err">Sin caso</span>' : '<span style="color:var(--text3)">—</span>');
+    html += `<tr>
+      <td class="center" style="color:var(--text3);font-weight:700">${i+1}</td>
+      <td><strong>${escH(x.alumno.nombre)}</strong></td>
+      <td class="center">${escH(x.alumno.grado)}</td>
+      <td class="center"><span class="badge ${cls}">${x.puntos}</span></td>
+      <td class="center">${x.cantidad}</td>
+      <td class="center">${soeBadge}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+function renderTopReconocimientos(){
+  const el = document.getElementById('topReconocimientos');
+  const porAlumno = agruparReconocimientosPorAlumno();
+
+  const top = Object.entries(porAlumno).map(([alId, d]) => {
+    const al = datos.alumnos.find(a => a.id === alId);
+    if(!al) return null;
+    // Virtud top del alumno
+    const virtudTop = Object.entries(d.virtudes).sort((a,b) => b[1] - a[1])[0];
+    return { alumno: al, cantidad: d.cantidad, virtudTop: virtudTop ? virtudTop[0] : '—', virtudCant: virtudTop ? virtudTop[1] : 0 };
+  }).filter(x => x !== null)
+    .sort((a, b) => b.cantidad - a.cantidad)
+    .slice(0, 10);
+
+  if(!top.length){
+    el.innerHTML = '<div class="empty"><div class="em">🌟</div>Aún no hay reconocimientos cargados este año.</div>';
+    return;
+  }
+
+  let html = '<table><thead><tr><th>#</th><th>Alumno</th><th class="center">Grado</th><th class="center">Recon.</th><th>Virtud destacada</th></tr></thead><tbody>';
+  top.forEach((x, i) => {
+    html += `<tr>
+      <td class="center" style="color:var(--text3);font-weight:700">${i+1}</td>
+      <td><strong>${escH(x.alumno.nombre)}</strong></td>
+      <td class="center">${escH(x.alumno.grado)}</td>
+      <td class="center"><span class="badge b-ok">${x.cantidad}</span></td>
+      <td><span style="color:var(--accent2);font-weight:600">${escH(x.virtudTop)}</span> <span style="color:var(--text3);font-size:11px">×${x.virtudCant}</span></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+function renderPatronAspecto(){
+  const el = document.getElementById('patronAspecto');
+  const porAspecto = {};
+  datos.registros.forEach(r => {
+    const a = r.aspecto || '(Sin aspecto)';
+    if(!porAspecto[a]) porAspecto[a] = { puntos: 0, cantidad: 0 };
+    porAspecto[a].puntos += puntosLlamado(r);
+    porAspecto[a].cantidad += 1;
+  });
+
+  const ranking = Object.entries(porAspecto)
+    .map(([nombre, d]) => ({ nombre, ...d }))
+    .sort((a,b) => b.puntos - a.puntos)
+    .slice(0, 10);
+
+  if(!ranking.length){
+    el.innerHTML = '<div class="empty"><div class="em">⚠️</div>Sin datos de aspectos.</div>';
+    return;
+  }
+
+  const max = Math.max(1, ...ranking.map(x => x.puntos));
+  const html = `<div class="hbars">${ranking.map(r => {
+    const pct = (r.puntos / max) * 100;
+    return `<div class="hbar-row">
+      <div class="lbl" style="font-size:11px">${escH(r.nombre)}</div>
+      <div class="hbar warn"><span style="width:${pct}%"></span></div>
+      <div class="val">${r.puntos}<span style="font-size:10px;color:var(--text3);font-weight:400"> (${r.cantidad})</span></div>
+    </div>`;
+  }).join('')}</div>`;
+  el.innerHTML = html;
+}
+
+function renderVirtudesTop(){
+  const el = document.getElementById('virtudesTop');
+  const porVirtud = {};
+  datos.reconocimientos.forEach(r => {
+    const v = r.virtud_nombre || '(Sin virtud)';
+    porVirtud[v] = (porVirtud[v] || 0) + 1;
+  });
+
+  const ranking = Object.entries(porVirtud)
+    .map(([nombre, cantidad]) => ({ nombre, cantidad }))
+    .sort((a,b) => b.cantidad - a.cantidad)
+    .slice(0, 10);
+
+  if(!ranking.length){
+    el.innerHTML = '<div class="empty"><div class="em">💛</div>Sin reconocimientos registrados.</div>';
+    return;
+  }
+
+  const max = Math.max(1, ...ranking.map(x => x.cantidad));
+  const html = `<div class="hbars">${ranking.map(r => {
+    const pct = (r.cantidad / max) * 100;
+    return `<div class="hbar-row">
+      <div class="lbl" style="font-size:11px">${escH(r.nombre)}</div>
+      <div class="hbar ok"><span style="width:${pct}%"></span></div>
+      <div class="val">${r.cantidad}</div>
+    </div>`;
+  }).join('')}</div>`;
+  el.innerHTML = html;
+}
+
+function renderAlumnosSinSoe(){
+  const el = document.getElementById('alumnosSinSoe');
+  const porAlumno = agruparLlamadosPorAlumno();
+
+  // Alumnos con 10+ puntos que no tienen caso SOE activo
+  const candidatos = Object.entries(porAlumno)
+    .filter(([_, d]) => d.puntos >= 10)
+    .map(([alId, d]) => {
+      const al = datos.alumnos.find(a => a.id === alId);
+      if(!al) return null;
+      const tieneSoe = datos.casosSoe.some(c => c.alumno_id === alId && c.estado !== 'cerrado' && c.estado !== 'descartado');
+      if(tieneSoe) return null;
+      return { alumno: al, puntos: d.puntos, cantidad: d.cantidad };
+    })
+    .filter(x => x !== null)
+    .sort((a, b) => b.puntos - a.puntos);
+
+  if(!candidatos.length){
+    el.innerHTML = '<div class="alert success">✓ Todos los alumnos con 10+ puntos de llamados ya tienen caso SOE abierto.</div>';
+    return;
+  }
+
+  let html = '<table><thead><tr><th>Alumno</th><th class="center">Grado</th><th class="center">Puntos</th><th class="center">Llamados</th><th>Acción sugerida</th></tr></thead><tbody>';
+  candidatos.forEach(x => {
+    const grav = x.puntos >= 20 ? 'b-err' : x.puntos >= 15 ? 'b-warn' : 'b-info';
+    html += `<tr>
+      <td><strong>${escH(x.alumno.nombre)}</strong></td>
+      <td class="center">${escH(x.alumno.grado)}</td>
+      <td class="center"><span class="badge ${grav}">${x.puntos}</span></td>
+      <td class="center">${x.cantidad}</td>
+      <td style="font-size:12px;color:var(--text3)">Evaluar derivación al SOE por reiteración.</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// RENDER: INCLUSIÓN & SOE
+// ═══════════════════════════════════════════════════════════════════════════
+
+// Mapeos para mostrar nombres amigables (el valor en DB → el texto para pantalla)
+const AREA_LABELS = {
+  'academico_psicopedagogico': 'Académico–Psicopedagógico',
+  'vocacional': 'Vocacional',
+  'emocional_convivencial': 'Emocional–Convivencial',
+  'familia_docentes': 'Familia–Docentes'
+};
+const AREAS_ORDEN = ['academico_psicopedagogico','vocacional','emocional_convivencial','familia_docentes'];
+
+const ESTADO_LABELS = {
+  'solicitado': '📥 Solicitado',
+  'abierto': '🔓 Abierto',
+  'en_proceso': '⚙️ En proceso',
+  'cerrado': '✅ Cerrado',
+  'descartado': '❌ Descartado'
+};
+const ESTADO_COLORS = {
+  'solicitado': 'b-warn',
+  'abierto': 'b-info',
+  'en_proceso': 'b-info',
+  'cerrado': 'b-ok',
+  'descartado': 'b-gray'
+};
+const ESTADOS_ORDEN = ['solicitado','abierto','en_proceso','cerrado','descartado'];
+
+const PRIORIDAD_LABELS = {
+  'baja': 'Baja',
+  'normal': 'Normal',
+  'alta': 'Alta',
+  'urgente': 'Urgente'
+};
+const PRIORIDAD_COLORS = {
+  'baja': 'b-gray',
+  'normal': 'b-info',
+  'alta': 'b-warn',
+  'urgente': 'b-err'
+};
+const PRIORIDADES_ORDEN = ['urgente','alta','normal','baja'];
+
+function renderInclusion(){
+  document.getElementById('anoInclusion').textContent = anoEscolar;
+  renderKPIsInclusion();
+  renderCasosPorArea();
+  renderCasosPorEstado();
+  renderCasosPorPrioridad();
+  renderCargaProfesional();
+  renderCasosRecientes();
+  renderInclusionPorGrado();
+}
+
+function esCasoActivo(c){
+  // Caso "activo" = cualquier estado que no sea cerrado ni descartado
+  return c.estado && c.estado !== 'cerrado' && c.estado !== 'descartado';
+}
+
+function diasEntreFechas(f1, f2){
+  if(!f1 || !f2) return null;
+  const d1 = new Date(f1);
+  const d2 = new Date(f2);
+  const ms = d2 - d1;
+  if(isNaN(ms)) return null;
+  return Math.round(ms / (1000 * 60 * 60 * 24));
+}
+
+function renderKPIsInclusion(){
+  const el = document.getElementById('kpiInclusion');
+
+  const casos = datos.casosSoe || [];
+  const total = casos.length;
+  const activos = casos.filter(c => esCasoActivo(c)).length;
+  const urgentes = casos.filter(c => c.prioridad === 'urgente' && esCasoActivo(c)).length;
+  const cerrados = casos.filter(c => c.estado === 'cerrado').length;
+
+  // Tiempo promedio de resolución (de los cerrados)
+  const resueltos = casos.filter(c => c.estado === 'cerrado' && c.fecha_apertura && c.fecha_cierre);
+  const tiempos = resueltos.map(c => diasEntreFechas(c.fecha_apertura, c.fecha_cierre)).filter(d => d !== null);
+  const tiempoProm = tiempos.length ? Math.round(tiempos.reduce((a,b)=>a+b,0) / tiempos.length) : null;
+
+  // Alumnos con alguna documentación de inclusión
+  const conInclusion = datos.alumnos.filter(a => a.tiene_cud || a.tiene_dai || a.tiene_ppi).length;
+
+  const kpis = [
+    { label: 'Casos SOE del año', value: total, sub: total === 0 ? 'Sin casos aún' : `${activos} activo(s)`, emoji: '🧭', cls: total > 0 ? 'ok' : '' },
+    { label: 'Casos urgentes activos', value: urgentes, sub: urgentes === 0 ? 'Sin urgencias pendientes' : 'Requieren atención', emoji: '🚨', cls: urgentes > 0 ? 'err' : 'ok' },
+    { label: 'Casos cerrados', value: cerrados, sub: 'Resueltos en el año', emoji: '✅', cls: 'ok' },
+    { label: 'Tiempo promedio de resolución', value: tiempoProm !== null ? tiempoProm + ' d' : '—', sub: tiempoProm !== null ? 'Días para cerrar' : 'Sin casos cerrados aún', emoji: '⏱️', cls: '' },
+    { label: 'Alumnos con CUD / DAI / PPI', value: conInclusion, sub: conInclusion === 0 ? '⚠️ Datos no cargados aún' : `de ${datos.alumnos.length} activos`, emoji: '♿', cls: conInclusion === 0 ? 'warn' : 'ok' }
+  ];
+
+  el.innerHTML = kpis.map(k => `
+    <div class="kpi ${k.cls}">
+      <span class="emoji">${k.emoji}</span>
+      <div class="label">${escH(k.label)}</div>
+      <div class="value">${k.value}</div>
+      <div class="sub">${escH(k.sub)}</div>
+    </div>
+  `).join('');
+}
+
+function renderCasosPorArea(){
+  const el = document.getElementById('casosPorArea');
+  const casos = datos.casosSoe || [];
+
+  // Contar casos por área (las 4 áreas definidas)
+  const porArea = {};
+  AREAS_ORDEN.forEach(a => { porArea[a] = { total: 0, activos: 0 }; });
+  casos.forEach(c => {
+    const area = c.area;
+    if(!porArea[area]) porArea[area] = { total: 0, activos: 0 };
+    porArea[area].total += 1;
+    if(esCasoActivo(c)) porArea[area].activos += 1;
+  });
+
+  const total = casos.length;
+  if(total === 0){
+    el.innerHTML = '<div class="empty"><div class="em">🎯</div>Sin casos SOE registrados este año.</div>';
+    return;
+  }
+
+  const max = Math.max(1, ...Object.values(porArea).map(x => x.total));
+  const html = `<div class="hbars">${AREAS_ORDEN.map(a => {
+    const d = porArea[a] || { total: 0, activos: 0 };
+    const pct = (d.total / max) * 100;
+    const cls = d.total === 0 ? '' : 'ok';
+    return `<div class="hbar-row">
+      <div class="lbl" style="font-size:11px">${escH(AREA_LABELS[a] || a)}</div>
+      <div class="hbar ${cls}"><span style="width:${pct}%"></span></div>
+      <div class="val">${d.total}<span style="font-size:10px;color:var(--text3);font-weight:400"> (${d.activos})</span></div>
+    </div>`;
+  }).join('')}</div>
+  <p style="font-size:10px;color:var(--text3);margin-top:10px;font-style:italic">Total del año · (casos activos entre paréntesis)</p>`;
+  el.innerHTML = html;
+}
+
+function renderCasosPorEstado(){
+  const el = document.getElementById('casosPorEstado');
+  const casos = datos.casosSoe || [];
+
+  const porEstado = {};
+  ESTADOS_ORDEN.forEach(e => { porEstado[e] = 0; });
+  casos.forEach(c => {
+    const e = c.estado || 'desconocido';
+    porEstado[e] = (porEstado[e] || 0) + 1;
+  });
+
+  const estadosConDatos = Object.entries(porEstado).filter(([_, v]) => v > 0);
+  if(!estadosConDatos.length){
+    el.innerHTML = '<div class="empty"><div class="em">📌</div>Sin casos registrados.</div>';
+    return;
+  }
+
+  let html = '<table><thead><tr><th>Estado</th><th class="center">Cantidad</th></tr></thead><tbody>';
+  ESTADOS_ORDEN.forEach(e => {
+    if((porEstado[e] || 0) === 0 && !estadosConDatos.find(x => x[0] === e)) return;
+    const n = porEstado[e] || 0;
+    if(n === 0) return;
+    html += `<tr>
+      <td><span class="badge ${ESTADO_COLORS[e] || 'b-gray'}">${escH(ESTADO_LABELS[e] || e)}</span></td>
+      <td class="center"><strong>${n}</strong></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+function renderCasosPorPrioridad(){
+  const el = document.getElementById('casosPorPrioridad');
+  const casos = datos.casosSoe || [];
+
+  // Cuento solo los casos activos (los cerrados/descartados no aportan a prioridad hoy)
+  const activos = casos.filter(c => esCasoActivo(c));
+  if(!activos.length){
+    el.innerHTML = '<div class="alert success">✓ Sin casos activos este año.</div>';
+    return;
+  }
+
+  const porPri = {};
+  PRIORIDADES_ORDEN.forEach(p => { porPri[p] = 0; });
+  activos.forEach(c => {
+    const p = c.prioridad || 'normal';
+    porPri[p] = (porPri[p] || 0) + 1;
+  });
+
+  const max = Math.max(1, ...Object.values(porPri));
+  const html = `<div class="hbars">${PRIORIDADES_ORDEN.map(p => {
+    const n = porPri[p] || 0;
+    const pct = (n / max) * 100;
+    const cls = p === 'urgente' ? 'err' : p === 'alta' ? 'warn' : '';
+    return `<div class="hbar-row">
+      <div class="lbl">${escH(PRIORIDAD_LABELS[p] || p)}</div>
+      <div class="hbar ${cls}"><span style="width:${pct}%"></span></div>
+      <div class="val">${n}</div>
+    </div>`;
+  }).join('')}</div>
+  <p style="font-size:10px;color:var(--text3);margin-top:10px;font-style:italic">Solo casos activos (no se cuentan cerrados ni descartados)</p>`;
+  el.innerHTML = html;
+}
+
+function renderCargaProfesional(){
+  const el = document.getElementById('cargaProfesional');
+  const casos = datos.casosSoe || [];
+  const activos = casos.filter(c => esCasoActivo(c));
+
+  if(!activos.length){
+    el.innerHTML = '<div class="alert success">✓ Sin casos activos para asignar.</div>';
+    return;
+  }
+
+  const porProf = {};
+  activos.forEach(c => {
+    const a = c.asignado_a || '(sin asignar)';
+    porProf[a] = (porProf[a] || 0) + 1;
+  });
+
+  const ranking = Object.entries(porProf)
+    .map(([email, cantidad]) => {
+      // Buscar nombre en usuarios si está
+      const u = datos.usuarios.find(x => x.email === email);
+      const nombre = u ? u.nombre : email;
+      return { email, nombre, cantidad };
+    })
+    .sort((a,b) => b.cantidad - a.cantidad);
+
+  const max = Math.max(1, ...ranking.map(x => x.cantidad));
+  const html = `<div class="hbars">${ranking.map(r => {
+    const pct = (r.cantidad / max) * 100;
+    const cls = r.email === '(sin asignar)' ? 'warn' : '';
+    const etiqueta = r.email === '(sin asignar)' ? '⚠ Sin asignar' : r.nombre;
+    return `<div class="hbar-row">
+      <div class="lbl" style="font-size:11px">${escH(etiqueta)}</div>
+      <div class="hbar ${cls}"><span style="width:${pct}%"></span></div>
+      <div class="val">${r.cantidad}</div>
+    </div>`;
+  }).join('')}</div>`;
+  el.innerHTML = html;
+}
+
+function renderCasosRecientes(){
+  const el = document.getElementById('casosRecientes');
+  const casos = (datos.casosSoe || []).slice()
+    .sort((a,b) => {
+      const fa = a.fecha_apertura || '0000-00-00';
+      const fb = b.fecha_apertura || '0000-00-00';
+      return fb.localeCompare(fa);
+    })
+    .slice(0, 10);
+
+  if(!casos.length){
+    el.innerHTML = '<div class="empty"><div class="em">🗂️</div>Sin casos SOE registrados este año.</div>';
+    return;
+  }
+
+  let html = '<table><thead><tr><th>Alumno</th><th class="center">Grado</th><th>Área</th><th class="center">Prioridad</th><th class="center">Estado</th><th class="center">Apertura</th><th>Asignado a</th></tr></thead><tbody>';
+  casos.forEach(c => {
+    const al = datos.alumnos.find(a => a.id === c.alumno_id);
+    const nombre = al ? al.nombre : '(alumno no encontrado)';
+    const grado = al ? al.grado : '—';
+    const areaLabel = AREA_LABELS[c.area] || c.area || '—';
+    const estadoBadge = `<span class="badge ${ESTADO_COLORS[c.estado] || 'b-gray'}">${escH(ESTADO_LABELS[c.estado] || c.estado || '—')}</span>`;
+    const prioBadge = `<span class="badge ${PRIORIDAD_COLORS[c.prioridad] || 'b-gray'}">${escH(PRIORIDAD_LABELS[c.prioridad] || c.prioridad || '—')}</span>`;
+    // Nombre del asignado
+    const u = c.asignado_a ? datos.usuarios.find(x => x.email === c.asignado_a) : null;
+    const asignadoLabel = u ? u.nombre : (c.asignado_a || '—');
+    html += `<tr>
+      <td><strong>${escH(nombre)}</strong></td>
+      <td class="center">${escH(grado)}</td>
+      <td style="font-size:12px">${escH(areaLabel)}</td>
+      <td class="center">${prioBadge}</td>
+      <td class="center">${estadoBadge}</td>
+      <td class="center" style="font-size:11px;color:var(--text3)">${escH(c.fecha_apertura || '—')}</td>
+      <td style="font-size:11px;color:var(--text2)">${escH(asignadoLabel)}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+function renderInclusionPorGrado(){
+  const el = document.getElementById('inclusionPorGrado');
+
+  // Verificar si hay algún dato de inclusión cargado
+  const totalConInclusion = datos.alumnos.filter(a => a.tiene_cud || a.tiene_dai || a.tiene_ppi).length;
+
+  if(totalConInclusion === 0){
+    el.innerHTML = `
+      <div class="alert warn" style="margin-bottom:0">
+        <strong>⚠️ Datos de inclusión aún no cargados.</strong><br>
+        <span style="font-size:12px">Los campos <code>tiene_cud</code>, <code>tiene_dai</code> y <code>tiene_ppi</code> de la tabla <code>alumnos</code> existen pero no tienen valores reales todavía.
+        Según la planificación (PPT de Dirección, nov 2026), estos datos se cargan por SQL directo hasta que esté lista la UI editable (PASO 7 pendiente).
+        En cuanto se carguen, este panel va a mostrar los números por grado automáticamente — sin necesidad de tocar código.</span>
+      </div>`;
+    return;
+  }
+
+  // Hay datos reales → mostrar por grado
+  let html = '<table><thead><tr><th>Grado</th><th class="center">Alumnos</th><th class="center">Con CUD</th><th class="center">Con DAI</th><th class="center">Con PPI</th><th class="center">% con documentación</th></tr></thead><tbody>';
+  GRADOS.forEach(g => {
+    const als = datos.alumnos.filter(a => a.grado === g);
+    const cud = als.filter(a => a.tiene_cud).length;
+    const dai = als.filter(a => a.tiene_dai).length;
+    const ppi = als.filter(a => a.tiene_ppi).length;
+    const conAlgo = als.filter(a => a.tiene_cud || a.tiene_dai || a.tiene_ppi).length;
+    const pct = als.length ? Math.round((conAlgo / als.length) * 100) : 0;
+    html += `<tr>
+      <td><strong>${escH(g)}</strong></td>
+      <td class="center">${als.length}</td>
+      <td class="center">${cud > 0 ? `<span class="badge b-info">${cud}</span>` : '<span style="color:var(--text3)">—</span>'}</td>
+      <td class="center">${dai > 0 ? `<span class="badge b-info">${dai}</span>` : '<span style="color:var(--text3)">—</span>'}</td>
+      <td class="center">${ppi > 0 ? `<span class="badge b-info">${ppi}</span>` : '<span style="color:var(--text3)">—</span>'}</td>
+      <td class="center" style="font-weight:700;color:var(--accent)">${pct}%</td>
+    </tr>`;
+  });
+  // Fila total
+  const totCud = datos.alumnos.filter(a => a.tiene_cud).length;
+  const totDai = datos.alumnos.filter(a => a.tiene_dai).length;
+  const totPpi = datos.alumnos.filter(a => a.tiene_ppi).length;
+  const pctTot = datos.alumnos.length ? Math.round((totalConInclusion / datos.alumnos.length) * 100) : 0;
+  html += `<tr style="background:var(--soft);font-weight:700">
+    <td>Total nivel</td>
+    <td class="center">${datos.alumnos.length}</td>
+    <td class="center">${totCud}</td>
+    <td class="center">${totDai}</td>
+    <td class="center">${totPpi}</td>
+    <td class="center" style="color:var(--accent)">${pctTot}%</td>
+  </tr>`;
   html += '</tbody></table>';
   el.innerHTML = html;
 }
