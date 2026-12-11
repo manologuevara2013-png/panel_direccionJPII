@@ -31,6 +31,10 @@ body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:v
 .top-nav .user{display:flex;align-items:center;gap:10px;font-size:13px}
 .top-nav button{padding:6px 12px;background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3);border-radius:4px;cursor:pointer;font-size:12px}
 .top-nav button:hover{background:rgba(255,255,255,0.25)}
+/* Header adaptable: botones nunca se pisan ni salen de pantalla */
+.top-nav{flex-wrap:wrap;gap:8px 14px}
+.top-nav .user{flex-wrap:wrap;justify-content:flex-end;margin-left:auto;min-width:0}
+.top-nav .user button{white-space:nowrap;flex-shrink:0}
 
 /* Tabs nav */
 .tabs-nav{background:#fff;border-bottom:1px solid var(--border);padding:0 24px;display:flex;gap:4px;overflow-x:auto}
@@ -133,6 +137,9 @@ tbody tr:hover{background:#fafbfd}
 @media (max-width:700px){
   #main{padding:12px}
   .top-nav{padding:10px 14px;flex-wrap:wrap;gap:8px}
+  .top-nav h1{font-size:16px;width:100%}
+  .top-nav .user{width:100%;margin-left:0;justify-content:flex-start;gap:6px}
+  .top-nav .user #userLabel{flex-basis:100%}
   .tabs-nav{padding:0 10px}
   .tabs-nav button{padding:12px 10px;font-size:12px}
   .kpi .value{font-size:22px}
@@ -172,6 +179,7 @@ tbody tr:hover{background:#fafbfd}
   <button onclick="showTab('pedagogico')" data-tab="pedagogico">📚 Pedagógico</button>
   <button onclick="showTab('convivencia')" data-tab="convivencia">🤝 Convivencia</button>
   <button onclick="showTab('inclusion')" data-tab="inclusion">🧠 Inclusión & SOE</button>
+  <button onclick="showTab('anecdotario')" data-tab="anecdotario">📒 Anecdotario</button>
   <button onclick="showTab('promocion')" data-tab="promocion">🎓 Proyección Promoción</button>
   <button onclick="showTab('actividad')" data-tab="actividad">👩‍🏫 Actividad Docente</button>
 </div>
@@ -341,6 +349,45 @@ tbody tr:hover{background:#fafbfd}
     </div>
   </div>
 
+  <!-- Tab Anecdotario -->
+  <div id="tab-anecdotario" class="hidden">
+    <h2 class="section-title">📒 Anecdotario</h2>
+    <p class="section-sub">Registro anecdótico que cargan los docentes desde el Asistente GEI (hechos de aula, recreo, oratorio, salidas…) — año <span id="anoAnecdotario">2026</span></p>
+
+    <div class="kpi-grid" id="kpiAnecdotario">
+      <div class="loading">Cargando indicadores</div>
+    </div>
+
+    <div class="row" style="gap:18px;align-items:stretch">
+      <div class="card" style="flex:1;min-width:320px">
+        <h3><span class="em">🏫</span> Anotaciones por grado y tipo</h3>
+        <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Cuántos hechos se registraron en cada grado, separados por tipo.</p>
+        <div id="anecPorGrado"><div class="loading">Cargando</div></div>
+      </div>
+      <div class="card" style="flex:1;min-width:300px">
+        <h3><span class="em">📍</span> Dónde pasan las cosas</h3>
+        <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Lugares con más anotaciones (las de "conducta a acompañar" entre paréntesis).</p>
+        <div id="anecPorLugar"><div class="loading">Cargando</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🧭</span> Alumnos con 3 o más conductas a acompañar</h3>
+      <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Reiteración registrada por los docentes. Se marca si ya tienen caso SOE activo.</p>
+      <div id="anecReiteracion"><div class="loading">Cargando</div></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🗂️</span> Últimas anotaciones</h3>
+      <div class="row" style="margin:6px 0 12px">
+        <select id="anecFGrado" onchange="renderAnecLista()" style="padding:6px 10px;border:1px solid #dde5e9;border-radius:6px"><option value="">Todos los grados</option></select>
+        <select id="anecFTipo" onchange="renderAnecLista()" style="padding:6px 10px;border:1px solid #dde5e9;border-radius:6px"><option value="">Todos los tipos</option></select>
+        <input id="anecFTexto" oninput="renderAnecLista()" placeholder="🔎 Alumno, docente o texto…" style="padding:6px 10px;border:1px solid #dde5e9;border-radius:6px;flex:1;min-width:180px">
+      </div>
+      <div id="anecLista"><div class="loading">Cargando</div></div>
+    </div>
+  </div>
+
   <!-- Tab Promoción -->
   <div id="tab-promocion" class="hidden">
     <div class="soon">
@@ -398,7 +445,9 @@ let datos = {
   reconocimientos: [],  // virtudes Convivencia
   casosSoe: [],
   docenteAsignaciones: [],
-  usuarios: []
+  usuarios: [],
+  anecdotario: [],      // registro anecdótico (Asistente GEI)
+  anecdotarioError: null
 };
 const anoEscolar = new Date().getFullYear();
 
@@ -486,7 +535,7 @@ function showTab(t){
   document.querySelectorAll('.tabs-nav button').forEach(b => {
     b.classList.toggle('active', b.dataset.tab === t);
   });
-  ['resumen','pedagogico','convivencia','inclusion','promocion','actividad'].forEach(id => {
+  ['resumen','pedagogico','convivencia','inclusion','anecdotario','promocion','actividad'].forEach(id => {
     const el = document.getElementById('tab-' + id);
     if(el) el.classList.toggle('hidden', id !== t);
   });
@@ -494,6 +543,7 @@ function showTab(t){
   if(t === 'pedagogico') renderPedagogico();
   if(t === 'convivencia') renderConvivencia();
   if(t === 'inclusion') renderInclusion();
+  if(t === 'anecdotario') renderAnecdotario();
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -501,7 +551,7 @@ function showTab(t){
 // ═══════════════════════════════════════════════════════════════════════════
 async function cargarDatos(){
   try {
-    const [alumnos, materias, evaluaciones, notas, aprendizajes, evalAp, registros, reconocimientos, casosSoe, asignaciones, usuarios] = await Promise.all([
+    const [alumnos, materias, evaluaciones, notas, aprendizajes, evalAp, registros, reconocimientos, casosSoe, asignaciones, usuarios, anecdotario] = await Promise.all([
       sb.from('alumnos').select('id, nombre, grado, nivel, activo, ano_escolar_actual, tiene_cud, tiene_dai, tiene_ppi').eq('activo', true),
       sb.from('materias').select('id, nombre, grado, area_pedagogica'),
       sb.from('evaluaciones').select('id, materia, grado, periodo, tipo, fecha, ano_escolar, docente_email, created_at').eq('ano_escolar', anoEscolar),
@@ -512,7 +562,8 @@ async function cargarDatos(){
       sb.from('reconocimientos').select('id, alumno_id, fecha, virtud_nombre, clase').gte('fecha', anoEscolar + '-01-01'),
       sb.from('casos_soe').select('id, alumno_id, area, estado, prioridad, fecha_apertura, fecha_cierre, asignado_a'),
       sb.from('docente_asignaciones').select('email, nombre_completo, rol, tipo_asignacion, grado, materia'),
-      sb.from('usuarios').select('id, email, nombre, rol')
+      sb.from('usuarios').select('id, email, nombre, rol'),
+      sb.from('anecdotario').select('id, alumno_id, alumno_nombre, alumno_grado, fecha_hora, lugar, tipo, descripcion, interpretacion, accion, docente_id, docente_nombre').gte('fecha_hora', anoEscolar + '-01-01T00:00:00').order('fecha_hora', { ascending: false }).limit(5000)
     ]);
 
     datos.alumnos = alumnos.data || [];
@@ -526,6 +577,9 @@ async function cargarDatos(){
     datos.casosSoe = casosSoe.data || [];
     datos.docenteAsignaciones = asignaciones.data || [];
     datos.usuarios = usuarios.data || [];
+    datos.anecdotario = anecdotario.data || [];
+    datos.anecdotarioError = anecdotario.error || null;
+    if(anecdotario.error) console.warn('⚠ Anecdotario:', anecdotario.error.message);
 
     console.log('✓ Datos cargados:', {
       alumnos: datos.alumnos.length,
@@ -1576,6 +1630,182 @@ window.addEventListener('load', verificarSesion);
     if(e.key === 'Enter') iniciarSesion();
   });
 });
+
+// ═══════════════════════════════════════════════════════════════════════════
+// RENDER: ANECDOTARIO (registro anecdótico cargado desde el Asistente GEI)
+// ═══════════════════════════════════════════════════════════════════════════
+const ANEC_TIPOS = {
+  observacion: { label:'👁 Observación',              color:'#6b7280' },
+  positivo:    { label:'🌱 Actitud positiva / virtud', color:'#2e7d4a' },
+  a_acompanar: { label:'🤝 Conducta a acompañar',      color:'#d97706' },
+  aprendizaje: { label:'📚 Aprendizaje',               color:'#1d3a5f' },
+  otro:        { label:'📝 Otro',                      color:'#9ca3af' }
+};
+const ANEC_TIPOS_ORDEN = ['positivo','a_acompanar','observacion','aprendizaje','otro'];
+
+function anecNorm(t){ return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+function anecGrado(r){
+  const al = datos.alumnos.find(a => a.id === r.alumno_id);
+  return gradoAUI(al ? al.grado : r.alumno_grado) || '—';
+}
+function anecFecha(iso){
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return '—';
+  return d.toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit', year:'numeric' }) + ' ' +
+         d.toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit', hour12:false });
+}
+function anecSinTabla(){
+  const err = datos.anecdotarioError;
+  if(!err) return false;
+  const t = ((err.code || '') + ' ' + (err.message || '')).toLowerCase();
+  return t.includes('42p01') || t.includes('pgrst205') || t.includes('does not exist') || t.includes('could not find the table');
+}
+
+function renderAnecdotario(){
+  document.getElementById('anoAnecdotario').textContent = anoEscolar;
+  if(datos.anecdotarioError){
+    const msg = anecSinTabla()
+      ? '<div class="alert info">El anecdotario todavía no está activado: falta correr <b>anecdotario.sql</b> en Supabase.</div>'
+      : `<div class="alert err">No se pudo leer el anecdotario: ${escH(datos.anecdotarioError.message || '')}</div>`;
+    ['kpiAnecdotario','anecPorGrado','anecPorLugar','anecReiteracion','anecLista'].forEach((id, i) => {
+      document.getElementById(id).innerHTML = i === 0 ? msg : '';
+    });
+    return;
+  }
+  const selG = document.getElementById('anecFGrado');
+  if(selG.options.length <= 1) selG.innerHTML = '<option value="">Todos los grados</option>' + GRADOS.map(g => `<option>${g}</option>`).join('');
+  const selT = document.getElementById('anecFTipo');
+  if(selT.options.length <= 1) selT.innerHTML = '<option value="">Todos los tipos</option>' + ANEC_TIPOS_ORDEN.map(k => `<option value="${k}">${ANEC_TIPOS[k].label}</option>`).join('');
+  renderKPIsAnecdotario();
+  renderAnecPorGrado();
+  renderAnecPorLugar();
+  renderAnecReiteracion();
+  renderAnecLista();
+}
+
+function renderKPIsAnecdotario(){
+  const el = document.getElementById('kpiAnecdotario');
+  const L = datos.anecdotario;
+  const pos = L.filter(r => r.tipo === 'positivo').length;
+  const acomp = L.filter(r => r.tipo === 'a_acompanar').length;
+  const alumnosDist = new Set(L.map(r => r.alumno_id)).size;
+  const docentesDist = new Set(L.map(r => r.docente_id)).size;
+  const hace30 = Date.now() - 30 * 864e5;
+  const ult30 = L.filter(r => new Date(r.fecha_hora).getTime() >= hace30).length;
+  const kpis = [
+    { label:'Anotaciones del año', value: L.length, sub: `${ult30} en los últimos 30 días`, emoji:'📒', cls:'' },
+    { label:'Actitudes positivas', value: pos, sub: L.length ? Math.round(pos * 100 / L.length) + '% del total' : '—', emoji:'🌱', cls:'ok' },
+    { label:'Conductas a acompañar', value: acomp, sub: L.length ? Math.round(acomp * 100 / L.length) + '% del total' : '—', emoji:'🤝', cls: acomp > pos ? 'warn' : '' },
+    { label:'Alumnos con anotaciones', value: alumnosDist, sub: `de ${datos.alumnos.length} alumnos activos`, emoji:'👥', cls:'' },
+    { label:'Docentes que registran', value: docentesDist, sub: 'Usan el anecdotario este año', emoji:'✍️', cls: docentesDist ? 'ok' : 'warn' }
+  ];
+  el.innerHTML = kpis.map(k => `
+    <div class="kpi ${k.cls}">
+      <span class="emoji">${k.emoji}</span>
+      <div class="label">${escH(k.label)}</div>
+      <div class="value">${k.value}</div>
+      <div class="sub">${escH(k.sub)}</div>
+    </div>`).join('');
+}
+
+function renderAnecPorGrado(){
+  const el = document.getElementById('anecPorGrado');
+  const tabla = {};
+  GRADOS.forEach(g => { tabla[g] = { total:0 }; ANEC_TIPOS_ORDEN.forEach(t => tabla[g][t] = 0); });
+  datos.anecdotario.forEach(r => {
+    const g = anecGrado(r);
+    if(!tabla[g]) return;
+    const t = ANEC_TIPOS[r.tipo] ? r.tipo : 'otro';
+    tabla[g][t]++; tabla[g].total++;
+  });
+  let html = '<table><thead><tr><th>Grado</th>' +
+    ANEC_TIPOS_ORDEN.map(t => `<th class="center" title="${escH(ANEC_TIPOS[t].label)}">${ANEC_TIPOS[t].label.split(' ')[0]}</th>`).join('') +
+    '<th class="center">Total</th></tr></thead><tbody>';
+  GRADOS.forEach(g => {
+    const d = tabla[g];
+    html += `<tr><td><strong>${g}</strong></td>` +
+      ANEC_TIPOS_ORDEN.map(t => `<td class="center" style="${d[t] ? 'font-weight:700;color:' + ANEC_TIPOS[t].color : 'color:#cbd5e1'}">${d[t]}</td>`).join('') +
+      `<td class="center"><strong>${d.total}</strong></td></tr>`;
+  });
+  html += '</tbody></table><p style="font-size:10px;color:var(--text3);margin-top:8px">' +
+    ANEC_TIPOS_ORDEN.map(t => escH(ANEC_TIPOS[t].label)).join(' · ') + '</p>';
+  el.innerHTML = html;
+}
+
+function renderAnecPorLugar(){
+  const el = document.getElementById('anecPorLugar');
+  const map = {};
+  datos.anecdotario.forEach(r => {
+    const k = r.lugar || '—';
+    if(!map[k]) map[k] = { total:0, acomp:0 };
+    map[k].total++;
+    if(r.tipo === 'a_acompanar') map[k].acomp++;
+  });
+  const filas = Object.entries(map).sort((a,b) => b[1].total - a[1].total).slice(0, 10);
+  if(!filas.length){ el.innerHTML = '<div class="alert info">Todavía no hay anotaciones este año.</div>'; return; }
+  const max = Math.max(1, ...filas.map(f => f[1].total));
+  el.innerHTML = `<div class="hbars">${filas.map(([lug, d]) => {
+    const cls = d.acomp * 2 > d.total ? 'warn' : 'ok';
+    return `<div class="hbar-row">
+      <div class="lbl" title="${escH(lug)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escH(lug)}</div>
+      <div class="hbar ${cls}"><span style="width:${(d.total / max) * 100}%"></span></div>
+      <div class="val">${d.total}<span style="font-size:10px;color:var(--text3);font-weight:400"> (${d.acomp})</span></div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderAnecReiteracion(){
+  const el = document.getElementById('anecReiteracion');
+  const map = {};
+  datos.anecdotario.filter(r => r.tipo === 'a_acompanar').forEach(r => {
+    if(!map[r.alumno_id]) map[r.alumno_id] = { n:0, nombre: r.alumno_nombre, grado: anecGrado(r), ultima: r.fecha_hora, lugares: {} };
+    const m = map[r.alumno_id];
+    m.n++;
+    if(r.fecha_hora > m.ultima) m.ultima = r.fecha_hora;
+    m.lugares[r.lugar] = (m.lugares[r.lugar] || 0) + 1;
+  });
+  const lista = Object.entries(map).filter(([_, m]) => m.n >= 3).sort((a,b) => b[1].n - a[1].n);
+  if(!lista.length){ el.innerHTML = '<div class="alert success">✓ Ningún alumno tiene 3 o más conductas a acompañar registradas este año.</div>'; return; }
+  let html = '<table><thead><tr><th>Alumno</th><th class="center">Grado</th><th class="center">A acompañar</th><th>Lugares</th><th class="center">Última</th><th class="center">SOE</th></tr></thead><tbody>';
+  lista.forEach(([alId, m]) => {
+    const tieneSoe = datos.casosSoe.some(c => c.alumno_id === alId && c.estado !== 'cerrado' && c.estado !== 'descartado');
+    const lugares = Object.entries(m.lugares).sort((a,b) => b[1] - a[1]).map(([l, n]) => `${escH(l)} (${n})`).join(', ');
+    html += `<tr>
+      <td><strong>${escH(m.nombre || '')}</strong></td>
+      <td class="center">${escH(m.grado)}</td>
+      <td class="center"><span class="badge ${m.n >= 5 ? 'b-err' : 'b-warn'}">${m.n}</span></td>
+      <td style="font-size:12px;color:var(--text2)">${lugares}</td>
+      <td class="center" style="font-size:11px">${anecFecha(m.ultima).split(' ')[0]}</td>
+      <td class="center">${tieneSoe ? '<span class="badge b-ok">✓</span>' : '<span class="badge b-err">Sin caso</span>'}</td>
+    </tr>`;
+  });
+  el.innerHTML = html + '</tbody></table>';
+}
+
+function renderAnecLista(){
+  const el = document.getElementById('anecLista');
+  const g = document.getElementById('anecFGrado').value;
+  const t = document.getElementById('anecFTipo').value;
+  const q = anecNorm(document.getElementById('anecFTexto').value.trim());
+  const lista = datos.anecdotario.filter(r =>
+    (!g || anecGrado(r) === g) && (!t || r.tipo === t) &&
+    (!q || anecNorm([r.alumno_nombre, r.docente_nombre, r.lugar, r.descripcion, r.interpretacion, r.accion].join(' ')).includes(q)));
+  if(!lista.length){ el.innerHTML = '<div class="alert info">No hay anotaciones con esos filtros.</div>'; return; }
+  const max = 60;
+  el.innerHTML = lista.slice(0, max).map(r => {
+    const tipo = ANEC_TIPOS[r.tipo] || ANEC_TIPOS.otro;
+    return `<details style="border-left:4px solid ${tipo.color};padding:8px 12px;margin-bottom:6px;background:#fafbfc;border-radius:4px">
+      <summary style="cursor:pointer;font-size:13px;list-style-position:inside">
+        <strong>${escH(r.alumno_nombre || '')}</strong> <span style="color:var(--text3)">· ${escH(anecGrado(r))} · ${anecFecha(r.fecha_hora)} · 📍 ${escH(r.lugar || '—')} · ✍️ ${escH(r.docente_nombre || '—')}</span>
+        <span style="font-size:11px;color:${tipo.color};font-weight:700;margin-left:4px">${tipo.label}</span>
+      </summary>
+      <div style="font-size:13px;margin-top:6px;white-space:pre-wrap">${escH(r.descripcion)}</div>
+      ${r.interpretacion ? `<div style="font-size:12px;color:var(--text2);margin-top:4px;white-space:pre-wrap"><b>💭 Interpretación:</b> ${escH(r.interpretacion)}</div>` : ''}
+      ${r.accion ? `<div style="font-size:12px;color:var(--text2);margin-top:4px;white-space:pre-wrap"><b>✅ Acción:</b> ${escH(r.accion)}</div>` : ''}
+    </details>`;
+  }).join('') + (lista.length > max ? `<p style="font-size:11px;color:var(--text3);margin-top:6px">Mostrando las ${max} más recientes de ${lista.length}. Usá los filtros para encontrar otras.</p>` : '');
+}
+
 </script>
 
 </body>
